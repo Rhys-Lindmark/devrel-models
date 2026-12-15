@@ -20,4 +20,4 @@ npm test        # node --test, no dependencies
 npm run deploy  # wrangler deploy → devrel-models.rhyslindmark.workers.dev
 ```
 
-The Worker is mounted at `/models` by the rhyslindmark-website middleware (`AI_SITES`). That middleware strips the prefix and maps `/models.md` to `/index.md`.
+The Worker is mounted at `/auto-devrel/models` by the rhyslindmark-website middleware (`AI_SITES`). That middleware strips the prefix and maps `/auto-devrel/models.md` to `/index.md`.
