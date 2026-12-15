@@ -37,7 +37,7 @@ test('markdown and html carry the IDs, the agent snippet and no raw HTML injecti
 	const d = build(evil, NOW);
 	const md = markdown(d);
 	assert.match(md, /`anthropic\/claude-new`/);
-	assert.match(md, /fetch https:\/\/ai\.rhyslindmark\.com\/models\.md/);
+	assert.match(md, /fetch https:\/\/ai\.rhyslindmark\.com\/auto-devrel\/models\.md/);
 	const page = html(d);
 	assert.ok(!page.includes('<script>x</script>'));
 	assert.match(page, /rel="alternate" type="text\/markdown"/);

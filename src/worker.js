@@ -1,6 +1,6 @@
-// ai.rhyslindmark.com/models : today's LLM model IDs and prices, for coding agents.
-// Mounted by rhyslindmark-website's middleware, which strips the /models prefix
-// (so "/" here is /models there) and maps /models.md to /index.md.
+// ai.rhyslindmark.com/auto-devrel/models : today's LLM model IDs and prices, for coding agents.
+// Mounted by rhyslindmark-website's middleware, which strips the /auto-devrel/models prefix
+// (so "/" here is /auto-devrel/models there) and maps /auto-devrel/models.md to /index.md.
 import { build, markdown, html } from './models.js';
 
 const SOURCE = 'https://openrouter.ai/api/v1/models';
@@ -35,8 +35,8 @@ export default {
 			return new Response(markdown(d), { headers: { ...headers, 'Content-Type': 'text/markdown; charset=utf-8' } });
 		}
 		if (pathname === '/' || pathname === '/index.html') {
-			return new Response(html(d), { headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8', Link: '<https://ai.rhyslindmark.com/models.md>; rel="alternate"; type="text/markdown"' } });
+			return new Response(html(d), { headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8', Link: '<https://ai.rhyslindmark.com/auto-devrel/models.md>; rel="alternate"; type="text/markdown"' } });
 		}
-		return new Response('Not found. Try https://ai.rhyslindmark.com/models.md', { status: 404 });
+		return new Response('Not found. Try https://ai.rhyslindmark.com/auto-devrel/models.md', { status: 404 });
 	},
 };

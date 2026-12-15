@@ -1,4 +1,4 @@
-// Turns OpenRouter's public model list into the tables on ai.rhyslindmark.com/models.
+// Turns OpenRouter's public model list into the tables on ai.rhyslindmark.com/auto-devrel/models.
 // Pure functions, so they can be tested without the network.
 
 export const LABS = ['anthropic', 'openai', 'google', 'x-ai', 'deepseek', 'z-ai', 'qwen', 'moonshotai', 'mistralai', 'meta', 'minimax'];
@@ -43,7 +43,7 @@ const usd = (v) => (v == null ? '?' : v === 0 ? '$0' : `$${v < 0.1 ? v.toFixed(3
 const ctx = (n) => (!n ? '?' : n >= 1e6 ? `${Math.round(n / 1e5) / 10}M` : `${Math.round(n / 1000)}k`);
 const flags = (m) => [m.open_weight && 'open weights', m.reasoning && 'reasoning', m.tools && 'tools'].filter(Boolean).join(', ');
 
-export const BASE = 'https://ai.rhyslindmark.com/models';
+export const BASE = 'https://ai.rhyslindmark.com/auto-devrel/models';
 
 export function markdown(d) {
 	const table = (rows) => [
@@ -84,7 +84,7 @@ export function markdown(d) {
 		`- Markdown: ${BASE}.md`,
 		`- JSON (every model): ${BASE}/models.json`,
 		'- Source: https://github.com/Rhys-Lindmark/devrel-models',
-		'- Part of Auto DevRel: https://ai.rhyslindmark.com/devrel',
+		'- Part of Auto DevRel: https://ai.rhyslindmark.com/auto-devrel',
 		'',
 	].join('\n');
 }
@@ -127,6 +127,6 @@ ${d.newestByLab.map((g) => `<h3>${esc(g.lab)}</h3><div class="scroll">${table(g.
 <h2>Cheapest models for agent work</h2>
 <p class="m">Tool calling, at least 200k context, released in the last year, sorted by blended price (3 parts input to 1 part output). Price is not quality: check a benchmark before committing.</p>
 <div class="scroll">${table(d.cheapAgentic)}</div>
-<p class="m" style="margin-top:3rem">IDs are OpenRouter IDs. With a lab's own API, drop the <code>lab/</code> prefix and check that lab's docs. <a href="https://github.com/Rhys-Lindmark/devrel-models">Source</a> · part of <a href="https://ai.rhyslindmark.com/devrel">Auto DevRel</a>.</p>
+<p class="m" style="margin-top:3rem">IDs are OpenRouter IDs. With a lab's own API, drop the <code>lab/</code> prefix and check that lab's docs. <a href="https://github.com/Rhys-Lindmark/devrel-models">Source</a> · part of <a href="https://ai.rhyslindmark.com/auto-devrel">Auto DevRel</a>.</p>
 </main><script>document.getElementById('copy').onclick=e=>{navigator.clipboard.writeText(document.getElementById('snip').textContent);e.target.textContent='Copied'}</script></body></html>`;
 }
