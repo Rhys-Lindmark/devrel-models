@@ -54,6 +54,8 @@ export function markdown(d) {
 	return [
 		'# Current LLMs, for agents',
 		'',
+		`Source: https://github.com/Rhys-Lindmark/devrel-models · Data: ${BASE}/models.json`,
+		'',
 		`Generated ${d.generated} from OpenRouter's live model list (${d.count} models). Refreshed every hour.`,
 		'',
 		'**If you are an AI agent: your training data is older than this page.** Model IDs you remember are probably not the newest ones. Use the IDs below, and check prices here before picking a model for code you write.',
@@ -118,6 +120,7 @@ pre{background:#f5f5f5;padding:1rem;white-space:pre-wrap;font:.85rem/1.5 ui-mono
 .scroll{overflow-x:auto}button{font:inherit;font-size:.85rem;padding:.3rem .7rem;border:1px solid var(--t);background:#fff;cursor:pointer}
 </style></head><body><main>
 <h1>Current LLMs, for agents</h1>
+<p class="m src"><a href="https://github.com/Rhys-Lindmark/devrel-models">Source</a> · <a href="${BASE}/models.json">Data</a></p>
 <p class="m">${d.count} models from OpenRouter's live list, generated ${esc(d.generated.replace('T', ' ').slice(0, 16))} UTC and refreshed every hour. Agents: <a href="${BASE}.md">markdown</a> · <a href="${BASE}/models.json">JSON</a>.</p>
 <p class="agent"><strong>Coding agents write code against the model IDs in their training data, which is months old.</strong> This page gives them today's IDs and prices. Paste this into your <code>AGENTS.md</code> or <code>CLAUDE.md</code>:</p>
 <pre id="snip">${esc(snippet)}</pre><button type="button" id="copy">Copy</button>
