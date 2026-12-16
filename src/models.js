@@ -86,7 +86,7 @@ export function markdown(d) {
 		`- Markdown: ${BASE}.md`,
 		`- JSON (every model): ${BASE}/models.json`,
 		'- Source: https://github.com/Rhys-Lindmark/devrel-models',
-		'- Part of Auto DevRel: https://ai.rhyslindmark.com/auto-devrel',
+		'- Part of DevRelBot (formerly Auto DevRel): https://ai.rhyslindmark.com/devrel-bot',
 		'',
 	].join('\n');
 }
@@ -130,6 +130,6 @@ ${d.newestByLab.map((g) => `<h3>${esc(g.lab)}</h3><div class="scroll">${table(g.
 <h2>Cheapest models for agent work</h2>
 <p class="m">Tool calling, at least 200k context, released in the last year, sorted by blended price (3 parts input to 1 part output). Price is not quality: check a benchmark before committing.</p>
 <div class="scroll">${table(d.cheapAgentic)}</div>
-<p class="m" style="margin-top:3rem">IDs are OpenRouter IDs. With a lab's own API, drop the <code>lab/</code> prefix and check that lab's docs. <a href="https://github.com/Rhys-Lindmark/devrel-models">Source</a> · part of <a href="https://ai.rhyslindmark.com/auto-devrel">Auto DevRel</a>.</p>
+<p class="m" style="margin-top:3rem">IDs are OpenRouter IDs. With a lab's own API, drop the <code>lab/</code> prefix and check that lab's docs. <a href="https://github.com/Rhys-Lindmark/devrel-models">Source</a> · part of <a href="https://ai.rhyslindmark.com/devrel-bot">DevRelBot</a>.</p>
 </main><script>document.getElementById('copy').onclick=e=>{navigator.clipboard.writeText(document.getElementById('snip').textContent);e.target.textContent='Copied'}</script></body></html>`;
 }

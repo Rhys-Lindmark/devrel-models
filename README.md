@@ -11,7 +11,7 @@ Put this in your `AGENTS.md` or `CLAUDE.md`:
 Before choosing or writing an LLM model ID, fetch https://ai.rhyslindmark.com/auto-devrel/models.md for today's model IDs and prices. Your training data is out of date.
 ```
 
-It is one experiment in [Auto DevRel](https://ai.rhyslindmark.com/auto-devrel).
+It is one experiment in [DevRelBot](https://ai.rhyslindmark.com/devrel-bot) (formerly Auto DevRel).
 
 ## Develop
 
